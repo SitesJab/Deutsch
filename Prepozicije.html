@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verben mit Präpositionen</title>
+    <style>
+        /* CSS Varijable - Svetla tema (Default) */
+        :root {
+                --primary: #0a84ff;
+                --primary-hover: #007aff;
+                --bg: #000000;
+                --card-bg: #1c1c1e;
+                --text: #f5f5f7;
+                --text-muted: #86868b;
+                --border: #38383a;
+                --error: #ff453a;
+                --success: #32d74b;
+                --input-bg: #2c2c2e;
+                --btn-bg: #2c2c2e;
+                --btn-text: #f5f5f7;
+            }
+
+        /* CSS Varijable - Tamna tema */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #0a84ff;
+                --primary-hover: #007aff;
+                --bg: #000000;
+                --card-bg: #1c1c1e;
+                --text: #f5f5f7;
+                --text-muted: #86868b;
+                --border: #38383a;
+                --error: #ff453a;
+                --success: #32d74b;
+                --input-bg: #2c2c2e;
+                --btn-bg: #2c2c2e;
+                --btn-text: #f5f5f7;
+            }
+        }
+
+        /* Globalni stilovi */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.3s;
+        }
+
+        /* Navigacija (Tabovi) */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--btn-bg);
+            padding: 5px;
+            border-radius: 10px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            color: var(--btn-text);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--card-bg);
+            color: var(--text);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Sadržaj tabova */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Forme */
+        .form-group { margin-bottom: 18px; }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: var(--input-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.2);
+        }
+
+        /* Dugmići */
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        button:active { transform: scale(0.98); }
+        button.w-100 { width: 100%; }
+        
+        .action-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            flex: 1;
+        }
+
+        /* Quiz UI */
+        .verb-display {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .option-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1px solid var(--border);
+            font-size: 16px;
+            padding: 10px 20px;
+        }
+        .option-btn:hover:not(:disabled) { background: var(--border); }
+        .option-btn.wrong { background: var(--error); color: white; border-color: var(--error); }
+        .option-btn.correct { background: var(--success); color: white; border-color: var(--success); }
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.7; }
+        
+        .hidden { display: none !important; }
+        
+        .feedback {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 15px;
+            min-height: 24px;
+        }
+        .example-text {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 12px;
+            text-align: center;
+            font-size: 15px;
+            padding: 10px;
+            background: var(--btn-bg);
+            border-radius: 8px;
+        }
+
+        /* Tabele */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+        }
+        th { color: var(--text-muted); font-weight: 600; }
+        .btn-danger { background: var(--error); padding: 6px 12px; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('unos')">Unos</button>
+        <button class="tab-btn" onclick="showTab('vezba'); startQuiz();">Vežbanje</button>
+        <button class="tab-btn" onclick="showTab('statistika'); renderStats();">Statistika</button>
+    </div>
+
+    <!-- TAB: UNOS GLAGOLA -->
+    <div id="unos" class="tab-content active">
+        <div class="form-group">
+            <label>Glagol (npr. sich interessieren)</label>
+            <input type="text" id="v-verb" placeholder="Unesi glagol">
+        </div>
+        <div class="form-group">
+            <label>Predlog (Präposition)</label>
+            <input type="text" id="v-prep" placeholder="npr. für, an, auf...">
+        </div>
+        <div class="form-group">
+            <label>Padež (Kasus)</label>
+            <select id="v-case">
+                <option value="Akkusativ">Akkusativ</option>
+                <option value="Dativ">Dativ</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Primer (opciono)</label>
+            <input type="text" id="v-example" placeholder="npr. Ich interessiere mich für Kunst.">
+        </div>
+        <button class="w-100" onclick="addVerb()">Sačuvaj Glagol</button>
+
+        <div class="action-btns">
+            <button class="btn-outline" onclick="exportData()">Export JSON</button>
+            <input type="file" id="import-file" style="display:none" accept=".json" onchange="importData(event)">
+            <button class="btn-outline" onclick="document.getElementById('import-file').click()">Import JSON</button>
+        </div>
+    </div>
+
+    <!-- TAB: VEŽBANJE -->
+    <div id="vezba" class="tab-content">
+        <div id="quiz-container">
+            <div class="verb-display" id="q-verb">Glagol</div>
+            
+            <h4 style="text-align:center; margin-bottom: 15px; color: var(--text-muted);" id="step-title">Izaberi predlog:</h4>
+            <div class="options-grid" id="q-preps"></div>
+            
+            <div class="options-grid hidden" id="q-cases">
+                <button class="option-btn" onclick="checkCase('Akkusativ', this)">Akkusativ</button>
+                <button class="option-btn" onclick="checkCase('Dativ', this)">Dativ</button>
+            </div>
+
+            <div class="feedback" id="q-feedback"></div>
+            <div class="example-text hidden" id="q-example"></div>
+
+            <button class="hidden w-100" id="next-btn" style="margin-top:25px;" onclick="startQuiz()">Sledeći glagol</button>
+        </div>
+        <div id="no-data-msg" style="text-align:center; display:none; padding: 40px 20px; color: var(--text-muted);">
+            Nema glagola u bazi. Prvo dodajte glagole u tabu "Unos".
+        </div>
+    </div>
+
+    <!-- TAB: STATISTIKA -->
+    <div id="statistika" class="tab-content">
+        <table>
+            <thead>
+                <tr>
+                    <th>Glagol</th>
+                    <th>Prep + Padež</th>
+                    <th>Greške</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="stats-body"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let verbsData = JSON.parse(localStorage.getItem('verbenData')) || [];
+    let currentQuizVerb = null;
+    let quizStep = 1;
+
+    function showTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // --- UNOS ---
+    function addVerb() {
+        const verb = document.getElementById('v-verb').value.trim();
+        const prep = document.getElementById('v-prep').value.trim().toLowerCase();
+        const kas = document.getElementById('v-case').value;
+        const example = document.getElementById('v-example').value.trim();
+
+        if (!verb || !prep) {
+            alert("Glagol i predlog su obavezni!");
+            return;
+        }
+
+        const newEntry = {
+            id: Date.now().toString(),
+            verb: verb,
+            prep: prep,
+            case: kas,
+            example: example,
+            mistakes: 0
+        };
+
+        verbsData.push(newEntry);
+        saveData();
+        
+        document.getElementById('v-verb').value = '';
+        document.getElementById('v-prep').value = '';
+        document.getElementById('v-example').value = '';
+        
+        // Brzi vizuelni feedback
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "Dodato! ✔";
+        btn.style.background = "var(--success)";
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.background = "var(--primary)";
+        }, 1500);
+    }
+
+    function saveData() { localStorage.setItem('verbenData', JSON.stringify(verbsData)); }
+
+    function exportData() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(verbsData));
+        const dlAnchorElem = document.createElement('a');
+        dlAnchorElem.setAttribute("href", dataStr);
+        dlAnchorElem.setAttribute("download", "verben_mit_prapositionen.json");
+        dlAnchorElem.click();
+    }
+
+    function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const imported = JSON.parse(e.target.result);
+                if(Array.isArray(imported)) {
+                    verbsData = imported;
+                    saveData();
+                    alert("Podaci uspešno uvezeni!");
+                    if(document.getElementById('statistika').classList.contains('active')) renderStats();
+                }
+            } catch (err) { alert("Greška pri čitanju fajla."); }
+        };
+        reader.readAsText(file);
+    }
+
+    // --- VEŽBANJE ---
+    function startQuiz() {
+        if (verbsData.length === 0) {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('no-data-msg').style.display = 'block';
+            return;
+        }
+        document.getElementById('quiz-container').style.display = 'block';
+        document.getElementById('no-data-msg').style.display = 'none';
+
+        document.getElementById('q-cases').classList.add('hidden');
+        document.getElementById('next-btn').classList.add('hidden');
+        document.getElementById('q-feedback').innerHTML = '';
+        
+        const exampleEl = document.getElementById('q-example');
+        exampleEl.innerHTML = '';
+        exampleEl.classList.add('hidden');
+        
+        document.getElementById('step-title').innerText = "Izaberi predlog:";
+        quizStep = 1;
+
+        // ISPRAVLJENA LOGIKA BIRAČA: Nasumičan izbor koji izbegava ponavljanje prethodnog glagola
+        let randomIndex;
+        let attempts = 0;
+        do {
+            randomIndex = Math.floor(Math.random() * verbsData.length);
+            attempts++;
+        } while (verbsData.length > 1 && currentQuizVerb && verbsData[randomIndex].id === currentQuizVerb.id && attempts < 10);
+        
+        currentQuizVerb = verbsData[randomIndex];
+
+        document.getElementById('q-verb').innerText = currentQuizVerb.verb;
+
+        const allPreps = [...new Set(verbsData.map(v => v.prep))].sort();
+        const prepContainer = document.getElementById('q-preps');
+        prepContainer.innerHTML = '';
+        prepContainer.classList.remove('hidden');
+
+        allPreps.forEach(p => {
+            let btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = p;
+            btn.onclick = () => checkPrep(p, btn);
+            prepContainer.appendChild(btn);
+        });
+    }
+
+    function checkPrep(selected, btnElement) {
+        if (quizStep !== 1) return;
+
+        if (selected === currentQuizVerb.prep) {
+            btnElement.classList.add('correct');
+            document.getElementById('q-feedback').innerHTML = '<span style="color:var(--success)">Tačno!</span>';
+            
+            setTimeout(() => {
+                document.getElementById('q-feedback').innerHTML = '';
+                Array.from(document.getElementById('q-preps').children).forEach(btn => {
+                    if(btn !== btnElement) btn.style.display = 'none';
+                    btn.disabled = true;
+                });
+                
+                quizStep = 2;
+                document.getElementById('step-title').innerText = "Sada izaberi padež:";
+                document.getElementById('q-cases').classList.remove('hidden');
+                
+                Array.from(document.getElementById('q-cases').children).forEach(b => {
+                    b.className = 'option-btn';
+                    b.disabled = false;
+                });
+            }, 600); // Kratka pauza za bolji UI osećaj
+
+        } else {
+            btnElement.classList.add('wrong');
+            btnElement.disabled = true;
+            incrementMistake();
+            showErrorContext();
+        }
+    }
+
+    function checkCase(selected, btnElement) {
+        if (quizStep !== 2) return;
+
+        if (selected === currentQuizVerb.case) {
+            btnElement.classList.add('correct');
+            document.getElementById('q-feedback').innerHTML = '<span style="color:var(--success)">Odlično!</span>';
+            showSuccessContext();
+        } else {
+            btnElement.classList.add('wrong');
+            btnElement.disabled = true;
+            incrementMistake();
+            showErrorContext();
+        }
+    }
+
+    function incrementMistake() {
+        let index = verbsData.findIndex(v => v.id === currentQuizVerb.id);
+        if(index !== -1) {
+            verbsData[index].mistakes++;
+            saveData();
+        }
+    }
+
+    function showErrorContext() {
+        document.getElementById('q-feedback').innerHTML = '<span style="color:var(--error)">Pokušaj ponovo!</span>';
+        if (currentQuizVerb.example) {
+            const exampleEl = document.getElementById('q-example');
+            exampleEl.innerText = "💡 " + currentQuizVerb.example;
+            exampleEl.classList.remove('hidden');
+        }
+    }
+
+    function showSuccessContext() {
+        Array.from(document.getElementById('q-cases').children).forEach(b => b.disabled = true);
+        if (currentQuizVerb.example) {
+            const exampleEl = document.getElementById('q-example');
+            exampleEl.innerText = "📝 " + currentQuizVerb.example;
+            exampleEl.classList.remove('hidden');
+        }
+        document.getElementById('next-btn').classList.remove('hidden');
+    }
+
+    // --- STATISTIKA ---
+    function renderStats() {
+        const tbody = document.getElementById('stats-body');
+        tbody.innerHTML = '';
+        
+        let sorted = [...verbsData].sort((a, b) => b.mistakes - a.mistakes);
+
+        sorted.forEach(v => {
+            let tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${v.verb}</strong></td>
+                <td>${v.prep} + ${v.case === 'Akkusativ' ? 'Akk' : 'Dat'}</td>
+                <td style="color:${v.mistakes > 0 ? 'var(--error)' : 'inherit'}"><strong>${v.mistakes}</strong></td>
+                <td><button class="btn-danger" onclick="deleteVerb('${v.id}')">Obriši</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function deleteVerb(id) {
+        if(confirm("Da li ste sigurni da želite da obrišete ovaj glagol?")) {
+            verbsData = verbsData.filter(v => v.id !== id);
+            saveData();
+            renderStats();
+        }
+    }
+</script>
+
+</body>
+</html>

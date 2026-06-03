@@ -1,0 +1,346 @@
+[
+  {
+    "id": "1778773143738",
+    "verb": "denken",
+    "prep": "an",
+    "case": "Akkusativ",
+    "example": "Bitte denk an Mutters Geburtstag nächsten Sonntag.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143739",
+    "verb": "sich erinnern",
+    "prep": "an",
+    "case": "Akkusativ",
+    "example": "Ich erinnere mich gern an die Zeit in Spanien.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143740",
+    "verb": "sich gewöhnen",
+    "prep": "an",
+    "case": "Akkusativ",
+    "example": "Ich kann mich an das Klima hier nicht gewöhnen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143741",
+    "verb": "glauben",
+    "prep": "an",
+    "case": "Akkusativ",
+    "example": "Glauben Sie an Horoskope?",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143742",
+    "verb": "schicken",
+    "prep": "an",
+    "case": "Akkusativ",
+    "example": "Ich habe Postkarten an meine Freunde geschickt.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143743",
+    "verb": "schreiben",
+    "prep": "an",
+    "case": "Akkusativ",
+    "example": "Sie haben einen Brief an den Bürgermeister geschrieben.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143744",
+    "verb": "senden",
+    "prep": "an",
+    "case": "Akkusativ",
+    "example": "Bitte senden Sie die Formulare an meine Privatadresse.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143745",
+    "verb": "sich wenden",
+    "prep": "an",
+    "case": "Akkusativ",
+    "example": "An wen muss ich mich wegen des Stipendiums wenden?",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143746",
+    "verb": "arbeiten",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "Er arbeitet zur Zeit an seiner Doktorarbeit.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143747",
+    "verb": "ändern",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "An diesem Prüfungstermin kann man leider nichts ändern.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143748",
+    "verb": "sich beteiligen",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "Alle beteiligten sich lebhaft an der Diskussion.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143749",
+    "verb": "erkennen",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "Ich habe ihn an seiner Stimme erkannt.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143750",
+    "verb": "hindern",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "Neugierige hinderten den Krankenwagen an der Weiterfahrt.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143751",
+    "verb": "interessiert sein",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "Sind Sie an Informationsmaterial interessiert?",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143752",
+    "verb": "leiden",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "Er litt jahrelang an einer schweren Krankheit.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143753",
+    "verb": "liegen",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "An wem liegt es, dass ihr euch immer streitet?",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143754",
+    "verb": "sterben",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "Schließlich starb er an einem Herzinfarkt.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143755",
+    "verb": "teilnehmen",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "Ich habe an einem Italienischkurs teilgenommen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143756",
+    "verb": "zweifeln",
+    "prep": "an",
+    "case": "Dativ",
+    "example": "Die Polizei zweifelte an seinen Aussagen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143757",
+    "verb": "achten",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Autofahrer müssen besonders auf spielende Kinder achten.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143758",
+    "verb": "ankommen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Bei Kritik kommt es immer auf den Ton an.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143759",
+    "verb": "antworten",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Haben Sie schon auf seinen letzten Brief geantwortet?",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143760",
+    "verb": "aufpassen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Sie musste immer auf ihren kleinen Bruder aufpassen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143761",
+    "verb": "sich beziehen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Wir beziehen uns auf Ihr Schreiben vom 12.10. dieses Jahres.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143762",
+    "verb": "eingehen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Die Hoteldirektion ist auf alle unsere Wünsche eingegangen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143763",
+    "verb": "sich freuen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Ich freue mich auf das Wochenende.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143764",
+    "verb": "hinweisen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Der Verkehrsfunk weist regelmäßig auf die Verkehrslage hin.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143765",
+    "verb": "hoffen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Wir hoffen auf gutes Wetter am Wochenende.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143766",
+    "verb": "reagieren",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Die Touristen haben nicht auf die Warnung reagiert.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143767",
+    "verb": "schimpfen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Autofahrer schimpfen oft auf die Polizei.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143768",
+    "verb": "sich verlassen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Auf die Wettervorhersage kann man sich meist verlassen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143769",
+    "verb": "verzichten",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Auf seinen Urlaub möchte niemand gern verzichten.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143770",
+    "verb": "sich vorbereiten",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Haben Sie sich gut auf die Prüfung vorbereitet?",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143771",
+    "verb": "warten",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Ich warte auf einen Brief von zu Haus.",
+    "mistakes": 2
+  },
+  {
+    "id": "1778773143772",
+    "verb": "zugehen",
+    "prep": "auf",
+    "case": "Akkusativ",
+    "example": "Lisa geht immer freundlich auf alle Leute zu.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143773",
+    "verb": "basieren",
+    "prep": "auf",
+    "case": "Dativ",
+    "example": "Die Theorie basiert auf wissenschaftlichen Erkenntnissen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143774",
+    "verb": "bestehen",
+    "prep": "auf",
+    "case": "Dativ",
+    "example": "Er bestand auf einer Entschuldigung.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143775",
+    "verb": "bestehen",
+    "prep": "aus",
+    "case": "Dativ",
+    "example": "Die Prüfung besteht aus drei Teilen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143776",
+    "verb": "entnehmen",
+    "prep": "aus",
+    "case": "Dativ",
+    "example": "Aus dem Brief kann man entnehmen, dass sie keine Zeit hat.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143777",
+    "verb": "helfen",
+    "prep": "bei",
+    "case": "Dativ",
+    "example": "Niemand hat mir bei meinem Referat geholfen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143778",
+    "verb": "sich bedanken",
+    "prep": "bei",
+    "case": "Dativ",
+    "example": "Ich möchte mich bei Ihnen für Ihre freundliche Hilfe bedanken.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143779",
+    "verb": "sich entschuldigen",
+    "prep": "bei",
+    "case": "Dativ",
+    "example": "Der Ober entschuldigte sich bei dem Gast für das kalte Essen.",
+    "mistakes": 0
+  },
+  {
+    "id": "1778773143780",
+    "verb": "sich beschweren",
+    "prep": "bei",
+    "case": "Dativ",
+    "example": "Der Gast beschwerte sich bei dem Ober über das kalte Essen.",
+    "mistakes": 0
+  }
+]
